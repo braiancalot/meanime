@@ -2,7 +2,7 @@ import { getSdk, ExternalLinkType } from "@/graphql/generated/anilist";
 import { client as graphqlClient } from "@/lib/graphqlClient";
 
 import { FILTERS } from "@/lib/constants";
-import { Anime } from "@/lib/types";
+import { AnilistAnime, Anime } from "@/lib/types";
 
 const VALID_STREAMINGS = {
   "5": "Crunchyroll",
@@ -10,7 +10,9 @@ const VALID_STREAMINGS = {
   "21": "Amazon Prime Video",
 };
 
-export function isAnimeValid(anime: Anime | null | undefined): anime is Anime {
+export function isAnimeValid(
+  anime: AnilistAnime | null | undefined,
+): anime is AnilistAnime {
   if (!anime) {
     console.log("[Anime Inválido] null ou undefined");
     return false;
@@ -26,7 +28,7 @@ export function isAnimeValid(anime: Anime | null | undefined): anime is Anime {
   return true;
 }
 
-export function formatAnimeData(anime: Anime): Anime {
+export function formatAnimeData(anime: AnilistAnime): AnilistAnime {
   const validStreamingsLinks = (anime.externalLinks || [])
     .filter((link) => link?.type === ExternalLinkType.Streaming)
     .map((link) => {
@@ -43,7 +45,7 @@ export function formatAnimeData(anime: Anime): Anime {
   };
 }
 
-async function getRandomFromAnilist(): Promise<Anime> {
+async function getRandomFromAnilist(): Promise<AnilistAnime> {
   const sdk = getSdk(graphqlClient);
 
   const pageInfoData = await sdk.GetPageInfo(FILTERS);
