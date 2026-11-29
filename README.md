@@ -1,48 +1,47 @@
 # MeAnime
 
-Site de recomendação aleatória de animes para o público brasileiro: um clique sorteia um
-anime e mostra onde assistir no streaming.
+Random anime recommendation site for a Brazilian audience: one click picks an anime and
+shows where to watch it on streaming.
 
-A ideia, a visão e o roadmap do projeto estão em [`docs/IDEA.md`](docs/IDEA.md).
+The project's idea, vision and roadmap are in [`docs/IDEA.md`](docs/IDEA.md).
 
-## O que funciona hoje
+## What works today
 
-- Sorteio de um anime aleatório a partir do catálogo da [AniList](https://anilist.co).
-- Apenas animes disponíveis em Crunchyroll, Netflix ou Prime Video, com links diretos.
-- Capa, sinopse (em inglês), nota, gêneros e trailer.
+- Random anime lookup from the [AniList](https://anilist.co) catalog.
+- Only anime available on Crunchyroll, Netflix or Prime Video, with direct links.
+- Cover, synopsis (in English), score, genres and trailer.
 
-No ar em [meanime.teshi.com.br](https://meanime.teshi.com.br).
+Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
 
-## Tecnologias
+## Tech stack
 
-- Next.js, React e TypeScript
+- Next.js, React and TypeScript
 - Tailwind CSS
-- GraphQL com `graphql-request` e GraphQL Code Generator
-- Deploy na Vercel
+- GraphQL with `graphql-request` and GraphQL Code Generator
+- Deployed on Vercel
 
-## Como rodar
+## Running locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-O app roda em `http://localhost:3000`. Não é preciso configurar variáveis de ambiente:
-o `MAL_CLIENT_ID` do `.env.example` só será necessário quando a integração com o
-MyAnimeList for ligada.
+The app runs at `http://localhost:3000`. No environment variables are required: the
+`MAL_CLIENT_ID` in `.env.example` will only be needed once the MyAnimeList integration
+is wired in.
 
-Outros scripts:
+Other scripts:
 
-- `npm run codegen` — regenera os tipos a partir das queries GraphQL.
-- `npm run lint` — verifica a formatação com Prettier.
+- `npm run codegen` — regenerate types from the GraphQL queries.
+- `npm run lint` — check formatting with Prettier.
 
-## Documentação
+## Documentation
 
-- [`docs/IDEA.md`](docs/IDEA.md) — ideia, visão e roadmap.
-- [`docs/restricoes-tecnicas.md`](docs/restricoes-tecnicas.md) — restrições externas e
-  decisões de arquitetura.
+- [`docs/IDEA.md`](docs/IDEA.md) — idea, vision and roadmap.
+- [`docs/technical-constraints.md`](docs/technical-constraints.md) — external
+  constraints and architecture decisions.
 
-## Licença
+## License
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais
-detalhes.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

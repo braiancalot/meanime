@@ -19,4 +19,4 @@ See `docs/IDEA.md` for the project's ideas, requirements and direction. Consult 
 
 - Commits follow Conventional Commits (commitlint).
 - External constraints (AniList limits, hosting, LGPD) are documented in
-  `docs/restricoes-tecnicas.md`.
+  `docs/technical-constraints.md`.

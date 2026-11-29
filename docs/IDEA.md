@@ -1,73 +1,74 @@
-# MeAnime — Ideia e visão
+# MeAnime — Idea and vision
 
-Documento guia do projeto: o problema, a proposta, o que se planeja construir e as
-perguntas em aberto. Não é uma especificação técnica — as restrições externas e
-decisões de arquitetura estão em [`restricoes-tecnicas.md`](restricoes-tecnicas.md).
+The project's guiding document: the problem, the proposal, what's planned and the
+open questions. It's not a technical specification — external constraints and
+architecture decisions live in [`technical-constraints.md`](technical-constraints.md).
 
-## Problema
+## Problem
 
-As ferramentas de recomendação de animes estão disponíveis, em sua maioria, apenas em
-inglês, e raramente dizem onde o anime pode ser assistido no Brasil.
+Anime recommendation tools are mostly available only in English, and rarely say where
+an anime can be watched in Brazil.
 
-## Proposta
+## Proposal
 
-O **MeAnime** é uma alternativa em português: sugerir de forma rápida um anime para
-assistir e já mostrar onde encontrá-lo no streaming — ou, em outras palavras, um anime
-para te _animar_ (daí o nome).
+**MeAnime** is a Portuguese-language alternative: quickly suggest an anime to watch and
+show right away where to find it on streaming — in other words, an anime to cheer you
+up (_te animar_ in Portuguese, hence the name).
 
-## Pilares
+## Pillars
 
-- **Experiência de uso:** interface intuitiva, com transições fluidas e microinterações
-  que tornam a navegação agradável, do clique inicial até a escolha do anime.
-- **Design (UI/UX):** concebido do zero como estudo prático de UI/UX. Identidade visual
-  minimalista e funcional, tema escuro e hierarquia de informações clara para facilitar a
-  leitura e a decisão.
+- **User experience:** an intuitive interface, with smooth transitions and
+  microinteractions that make browsing pleasant, from the first click to picking an
+  anime.
+- **Design (UI/UX):** built from scratch as a hands-on UI/UX study. A minimal,
+  functional visual identity, dark theme and a clear information hierarchy to make
+  reading and deciding easier.
 
-## Fontes de dados
+## Data sources
 
-- **AniList:** fonte primária do catálogo.
-- **MyAnimeList:** notas (vinculado pelo `idMal` da AniList).
-- **TMDB:** sinopse em PT-BR (vinculado por título e ano).
+- **AniList:** primary catalog source.
+- **MyAnimeList:** scores (linked through AniList's `idMal`).
+- **TMDB:** PT-BR synopsis (linked by title and year).
 
-## Funcionalidades planejadas
+## Planned features
 
-- Recomendações aleatórias de animes com um clique.
-- Página de detalhes com sinopse, trailer, nota e gêneros.
-- Links diretos para plataformas de streaming (Onde Assistir).
-- URLs permanentes para compartilhamento (`/anime/[slug]`).
-- Agrupamento de temporadas e filmes de uma mesma franquia.
-- Filtro de sugestões por dublagem e serviço de streaming.
-- Compartilhamento de recomendações com preview otimizado para redes sociais.
+- One-click random anime recommendations.
+- Details page with synopsis, trailer, score and genres.
+- Direct links to streaming platforms (Where to Watch).
+- Permanent URLs for sharing (`/anime/[slug]`).
+- Grouping seasons and movies of the same franchise.
+- Filtering suggestions by dub and streaming service.
+- Sharing recommendations with previews optimized for social networks.
 
 ## Roadmap
 
-### Fundação
+### Foundation
 
-- [x] Integração principal com a API da **AniList**.
-- [x] Lógica para busca e exibição de anime aleatório.
-- [ ] Enriquecimento de dados com **MyAnimeList** e **TMDB** (notas, sinopse PT-BR).
-      Cliente do MyAnimeList criado, ainda não ligado ao sorteio.
-- [ ] Criação de páginas dinâmicas (`/anime/[slug]`) com renderização otimizada (ISR).
-- [ ] Implementação de SEO técnico (sitemap, metadados, Schema.org).
+- [x] Core integration with the **AniList** API.
+- [x] Logic to fetch and display a random anime.
+- [ ] Data enrichment with **MyAnimeList** and **TMDB** (scores, PT-BR synopsis).
+      MyAnimeList client created, not yet wired into the lookup.
+- [ ] Dynamic pages (`/anime/[slug]`) with optimized rendering (ISR).
+- [ ] Technical SEO (sitemap, metadata, Schema.org).
 
 ### v1.0
 
-- [ ] Implementação do design final da interface (UI/UX).
-- [ ] Criação das páginas estáticas (Sobre, Feedback, Termos).
-- [ ] Implementação de features de engajamento (compartilhamento, filtros).
-- [ ] Lógica para agrupar temporadas de um mesmo anime.
+- [ ] Final UI/UX design implementation.
+- [ ] Static pages (About, Feedback, Terms).
+- [ ] Engagement features (sharing, filters).
+- [ ] Logic to group seasons of the same anime.
 
-### Futuro
+### Future
 
-- [ ] Marcar como já assistido para otimizar recomendações.
-- [ ] Watchlist e histórico.
-- [ ] Pesquisar anime.
-- [ ] Filtros avançados (ano, estúdio, avaliação).
+- [ ] Mark as watched to improve recommendations.
+- [ ] Watchlist and history.
+- [ ] Anime search.
+- [ ] Advanced filters (year, studio, score).
 
-## Perguntas em aberto
+## Open questions
 
-- **Dublagem e legenda em PT-BR:** nenhuma das fontes atuais informa se há dublagem ou
-  legenda em português. O filtro por links de streaming indica apenas presença na
-  plataforma. De onde viria esse dado?
-- **Nota do MyAnimeList:** a AniList já fornece `averageScore`. A nota do MAL compensa
-  uma API, uma chave e uma requisição a mais por sorteio?
+- **PT-BR dub and subtitles:** none of the current sources report whether a Portuguese
+  dub or subtitle exists. The streaming link filter only indicates presence on the
+  platform. Where would this data come from?
+- **MyAnimeList score:** AniList already provides `averageScore`. Is the MAL score worth
+  an extra API, an extra key and an extra request per lookup?
