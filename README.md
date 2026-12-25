@@ -3,7 +3,7 @@
 Random anime recommendation site for a Brazilian audience: one click picks an anime and
 shows where to watch it on streaming.
 
-The project's idea, vision and roadmap are in [`docs/IDEA.md`](docs/IDEA.md).
+The project's idea and vision are in [`docs/IDEA.md`](docs/IDEA.md).
 
 ## What works today
 
@@ -33,13 +33,15 @@ is wired in.
 
 Other scripts:
 
-- `npm run codegen` — regenerate types from the GraphQL queries.
-- `npm run lint` — check formatting with Prettier.
+- `npm run codegen`: regenerate types from the GraphQL queries.
+- `npm run lint`: check formatting with Prettier.
 
 ## Documentation
 
-- [`docs/IDEA.md`](docs/IDEA.md) — idea, vision and roadmap.
-- [`docs/technical-constraints.md`](docs/technical-constraints.md) — external
+- [`docs/IDEA.md`](docs/IDEA.md): idea and vision.
+- [`docs/streaming-data.md`](docs/streaming-data.md): where platform, dub and subtitle
+  data comes from.
+- [`docs/technical-constraints.md`](docs/technical-constraints.md): external
   constraints and architecture decisions.
 
 ## License
