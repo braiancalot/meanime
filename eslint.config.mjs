@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypescript,
   {
-    files: ["tests/**", "src/**/*.test.ts"],
+    files: ["**/*.test.ts"],
     extends: [vitest.configs.recommended],
   },
   prettier,
