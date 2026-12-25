@@ -6,7 +6,7 @@ Instructions for AI agents working in this repository. `CLAUDE.md` only imports 
 ## Project
 
 MeAnime is a random anime recommendation site for a Brazilian audience: one click picks an anime
-and shows where to watch it on streaming, and whether it is dubbed or subtitled in Portuguese.
+and shows where to watch it on streaming. All anime data comes from the TMDB API, with no database.
 Next.js 16 (App Router, in `app/` at the root), React 19, TypeScript, Tailwind CSS v4.
 
 The site is being rebuilt from scratch. The previous version is in the git tag `before-rebuild`.
@@ -51,7 +51,7 @@ Vitest. Two kinds of test:
   server started by `tests/global-setup.ts`.
 - **Logic:** fast unit tests for pure functions, with no server.
 
-Mock only external services, such as AniList, with named fakes. Never mock our own code. After
+Mock only external services, such as TMDB, with named fakes. Never mock our own code. After
 writing a test, break the code on purpose once to see it fail.
 
 `npm run lint`, `npm run format:check` and `npm test` must pass before a push. CI runs the same
@@ -62,7 +62,7 @@ three on every push to `main`, but only reports: it doesn't block.
 ### Language
 
 Everything developer-facing is in English: docs, code, comments, logs, commits, PRs. Only the
-site's UI text is in Brazilian Portuguese, including URL parameters (`?versao=dublado`).
+site's UI text is in Brazilian Portuguese, including URLs (`/sortear`).
 
 ### Commits
 
@@ -91,10 +91,9 @@ Every push to `main` deploys the site on Vercel.
 - TypeScript stays below 6.1 and ESLint on 9: `eslint-config-next` and its plugins don't support
   newer versions yet. Check their peer dependencies before upgrading.
 - Never delete `.env.local` or `.scratch/`: git ignores them, so they exist only on this machine.
-- The previous catalog (`src/data/animes.json` in the tag `before-rebuild`) holds manual corrections
-  the streaming API gets wrong. Read `docs/streaming-data.md` before reusing its `platforms`.
-- The streaming API has a small monthly quota. Never re-read the catalog without a reason, always
-  cache responses and cap the calls per run.
+- `TMDB_API_KEY` stays on the server: never print it, commit it or expose it as `NEXT_PUBLIC_`.
+- TMDB's terms limit caching and require credits. Read `docs/technical-constraints.md` before
+  changing how its data is stored or shown.
 
 ## Knowledge (`docs/` and `.scratch/`)
 

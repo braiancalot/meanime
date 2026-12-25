@@ -3,20 +3,22 @@
 A record of the external constraints that shape MeAnime's architecture and the
 decisions made because of them.
 
-## AniList
+## TMDB
 
-AniList is planned as the source for a much larger list of anime. Its Terms of Use allow
-free commercial use for applications earning less than **US$150 per month**; above that, a
-commercial license is required. They also prohibit:
+TMDB is the only source of anime data: synopses in Portuguese, images, trailers and where to watch
+in Brazil (supplied by JustWatch). In December 2026 it had 2,195 anime on Brazilian streaming
+services with a Portuguese synopsis and images.
 
-- using the API as a backup or storage service;
-- mass data collection;
-- use in competing services of the same kind (anime trackers and lists).
+- **Credits:** the site must show the TMDB logo, the notice "This product uses the TMDB API but is
+  not endorsed or certified by TMDB.", and credit JustWatch for the streaming data.
+- **Cache:** responses can be kept for 6 months at most.
+- **Requests:** about 40 per second, with no monthly quota. Respect status 429.
+- **Links:** it gives a TMDB page per anime, not direct links to the streaming services.
 
-Mirroring AniList's whole catalog would violate the mass collection clause, so how to build
-a large list is still open. Requests are limited to **90 per minute**, reduced to 30 while
-the API is degraded. The first version of the site made 2 to 6 requests per click, which
-capped the whole site at 5 to 15 suggestions per minute.
+Rejected: AniList, which forbids mass collection and doesn't reflect availability in Brazil, and
+the Streaming Availability API, whose quota of 1,000 requests per month required a script and a
+stored catalog. Dub information was dropped with them: no source was reliable enough without
+checking each anime by hand.
 
 ## Hosting
 
@@ -44,9 +46,9 @@ policy and a consent mechanism.
 
 ## Sources
 
-- [AniList: Terms of Use](https://docs.anilist.co/guide/terms-of-use)
-- [AniList: Rate Limiting](https://docs.anilist.co/guide/rate-limiting)
+- [TMDB: API Terms of Use](https://www.themoviedb.org/api-terms-of-use)
+- [TMDB: Rate Limiting](https://developer.themoviedb.org/docs/rate-limiting)
 - [Vercel: Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
 
-> The AniList and Vercel terms were consulted indirectly and should be rechecked on
+> The Vercel terms were consulted indirectly and should be rechecked on
 > the official pages before any decision that depends on them.

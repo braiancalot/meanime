@@ -27,7 +27,14 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. No environment variables are required.
+The app runs at `http://localhost:3000`. Anime data comes from [TMDB](https://www.themoviedb.org),
+which needs a free API key in `.env.local`:
+
+```bash
+TMDB_API_KEY=your_v3_key
+```
+
+The placeholder home page works without it.
 
 - `npm test`: build the app and run the tests against it.
 - `npm run lint`: check the code with ESLint.
@@ -36,8 +43,6 @@ The app runs at `http://localhost:3000`. No environment variables are required.
 ## Documentation
 
 - [`docs/IDEA.md`](docs/IDEA.md): idea and vision.
-- [`docs/streaming-data.md`](docs/streaming-data.md): where platform, dub and subtitle
-  data comes from.
 - [`docs/technical-constraints.md`](docs/technical-constraints.md): external
   constraints and architecture decisions.
 
