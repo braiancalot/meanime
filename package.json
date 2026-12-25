@@ -16,14 +16,9 @@
     "start": "next start",
     "lint": "prettier --check .",
     "lint:fix": "prettier --write .",
-    "commit": "cz",
-    "codegen": "graphql-codegen",
-    "codegen:watch": "graphql-codegen --watch",
-    "codegen:introspect": "graphql-codegen --config codegen-introspect.ts"
+    "commit": "cz"
   },
   "dependencies": {
-    "graphql": "^16.11.0",
-    "graphql-request": "^7.2.0",
     "next": "15.5.9",
     "react": "19.1.1",
     "react-dom": "19.1.1"
@@ -31,10 +26,6 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@graphql-codegen/cli": "^6.0.0",
-    "@graphql-codegen/introspection": "^5.0.0",
-    "@graphql-codegen/typescript-graphql-request": "^6.3.0",
-    "@parcel/watcher": "^2.5.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24",
     "@types/react": "^19",

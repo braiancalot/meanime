@@ -7,9 +7,10 @@ The project's idea and vision are in [`docs/IDEA.md`](docs/IDEA.md).
 
 ## What works today
 
-- Random anime lookup from the [AniList](https://anilist.co) catalog.
-- Only anime available on Crunchyroll, Netflix or Prime Video, with direct links.
-- Cover, synopsis (in English), score, genres and trailer.
+- Random suggestion from a catalog of 22 anime, filtered by streaming service (Crunchyroll,
+  Netflix, Prime Video) and by dubbed or subtitled.
+- A page for each anime with synopsis in Portuguese, genres, trailer and direct links to
+  where to watch it.
 
 Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
 
@@ -17,7 +18,6 @@ Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
 
 - Next.js, React and TypeScript
 - Tailwind CSS
-- GraphQL with `graphql-request` and GraphQL Code Generator
 - Deployed on Vercel
 
 ## Running locally
@@ -27,14 +27,9 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. No environment variables are required: the
-`MAL_CLIENT_ID` in `.env.example` will only be needed once the MyAnimeList integration
-is wired in.
+The app runs at `http://localhost:3000`. No environment variables are required.
 
-Other scripts:
-
-- `npm run codegen`: regenerate types from the GraphQL queries.
-- `npm run lint`: check formatting with Prettier.
+`npm run lint` checks formatting with Prettier.
 
 ## Documentation
 

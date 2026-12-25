@@ -9,9 +9,8 @@ MeAnime is a random anime recommendation site for a Brazilian audience: one clic
 and shows where to watch it on streaming, and whether it is dubbed or subtitled in Portuguese.
 Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4.
 
-The redesigned pages read a static catalog, `src/data/animes.json`. The AniList GraphQL and
-MyAnimeList code (`/api/random-anime`, `animeService`, `src/lib/api/`) predates the redesign and
-no page uses it.
+All pages are static and read one catalog, `src/data/animes.json`. The site calls no external API
+at runtime.
 
 ## Project Vision
 
@@ -36,7 +35,6 @@ features, priorities), ask the user whether it should be updated.
 ```bash
 npm install
 npm run dev
-npm run codegen     # after changing any .graphql file in src/graphql/anilist/
 ```
 
 The site needs no environment variables. `README.md` covers the rest.
@@ -81,8 +79,6 @@ pushing.
 
 ## Gotchas
 
-- `npm run lint` already fails on two generated files, `schemas/anilist.schema.json` and
-  `src/graphql/generated/anilist.ts`. Only other files are your problem.
 - No script in the repo generates `src/data/animes.json`, and it holds manual corrections the
   streaming API gets wrong. Read `docs/streaming-data.md` before touching `platforms`.
 - The streaming API has a small monthly quota. Never re-read the catalog without a reason, always
