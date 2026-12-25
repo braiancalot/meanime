@@ -1,7 +1,8 @@
 # Streaming data: platform, dub and subtitles
 
-How MeAnime decides what to show under "Onde assistir" for each platform. The result lives in
-`src/data/animes.json`; the labels come from `getLanguageLabel` in `src/lib/animes.ts`.
+How MeAnime decides what to show under "Onde assistir" for each platform. The
+paths below refer to the previous version, in the git tag `before-rebuild`: the result lives in
+`src/data/animes.json` and the labels come from `getLanguageLabel` in `src/lib/animes.ts`.
 
 ## Sources
 

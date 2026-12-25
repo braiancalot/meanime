@@ -5,12 +5,10 @@ shows where to watch it on streaming.
 
 The project's idea and vision are in [`docs/IDEA.md`](docs/IDEA.md).
 
-## What works today
+## Status
 
-- Random suggestion from a catalog of 22 anime, filtered by streaming service (Crunchyroll,
-  Netflix, Prime Video) and by dubbed or subtitled.
-- A page for each anime with synopsis in Portuguese, genres, trailer and direct links to
-  where to watch it.
+The site is being rebuilt from scratch, so for now it has only a placeholder home page. The
+previous version is in the git tag `before-rebuild`.
 
 Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
 
@@ -22,6 +20,8 @@ Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
 
 ## Running locally
 
+Requires Node.js 26.
+
 ```bash
 npm install
 npm run dev
@@ -29,7 +29,9 @@ npm run dev
 
 The app runs at `http://localhost:3000`. No environment variables are required.
 
-`npm run lint` checks formatting with Prettier.
+- `npm test`: build the app and run the tests against it.
+- `npm run lint`: check the code with ESLint.
+- `npm run format`: format the files with Prettier.
 
 ## Documentation
 
