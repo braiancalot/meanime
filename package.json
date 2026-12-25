@@ -20,7 +20,8 @@
     "lint": "eslint --max-warnings=0",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "next build && vitest run"
   },
   "dependencies": {
     "next": "16.5.3",
