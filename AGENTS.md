@@ -25,7 +25,7 @@ features, priorities), ask the user whether it should be updated.
    implements exactly what was validated.
 2. **Verification the user owns.** Before implementing a behavior change, list the cases with
    their expected results and wait for the user's OK. When a change touches something a rollback
-   cannot undo (API quota, publishing, ads), say so first.
+   cannot undo, such as publishing, say so first.
 3. **Continuous, incremental refactoring.** When a file picks up a second responsibility, extract
    the component, hook or module right away.
 

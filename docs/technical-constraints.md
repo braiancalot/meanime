@@ -23,20 +23,10 @@ checking each anime by hand.
 ## Hosting
 
 The site is deployed on Vercel's free tier (Hobby), which restricts usage to personal,
-non-commercial projects and doesn't allow ads. Hobby is enough only while the site has no
-ads.
+non-commercial projects and doesn't allow ads.
 
-## Ads
-
-Showing ads (Google AdSense) is being considered. It would bring these constraints:
-
-- **Hosting:** the site has to leave Vercel Hobby first. Netlify Free is a candidate, not
-  yet tested.
-- **Approval:** AdSense tends to reject a randomizer with no original text, so anime pages
-  need reviewed, original content.
-- **Payout:** AdSense only pays out from US$100.
-- **Synopses:** using TMDB on a site with ads requires a commercial agreement. Synopses are
-  therefore written for the site instead of taken from TMDB.
+The site has no ads, by decision: they would require a commercial license from TMDB and leaving
+Vercel Hobby.
 
 ## Privacy
 
