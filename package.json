@@ -19,7 +19,8 @@
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.5.3",
