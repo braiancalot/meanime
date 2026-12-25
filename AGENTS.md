@@ -7,10 +7,9 @@ Instructions for AI agents working in this repository. `CLAUDE.md` only imports 
 
 MeAnime is a random anime recommendation site for a Brazilian audience: one click picks an anime
 and shows where to watch it on streaming, and whether it is dubbed or subtitled in Portuguese.
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4.
+Next.js 16 (App Router, in `app/` at the root), React 19, TypeScript, Tailwind CSS v4.
 
-All pages are static and read one catalog, `src/data/animes.json`. The site calls no external API
-at runtime.
+The site is being rebuilt from scratch. The previous version is in the git tag `before-rebuild`.
 
 ## Project Vision
 
@@ -35,19 +34,28 @@ features, priorities), ask the user whether it should be updated.
 ```bash
 npm install
 npm run dev
+npm run lint          # ESLint, warnings fail too
+npm run format        # Prettier
+npm test              # production build, then the tests against a real server
 ```
 
-The site needs no environment variables. `README.md` covers the rest.
+Node.js 26, pinned in `package.json` (used by CI) and `.nvmrc` (used by nvm). Change both together.
+The Next.js docs for the installed version are in `node_modules/next/dist/docs/`; prefer them to
+what you remember.
 
-## Verification
+## Testing
 
-There is no test suite. Before calling a change done, run:
+Vitest. Two kinds of test:
 
-```bash
-npx tsc --noEmit
-npm run lint        # Prettier only, there is no ESLint
-npm run build
-```
+- **Routes:** every page and API route has a test in `tests/` that makes HTTP requests to the real
+  server started by `tests/global-setup.ts`.
+- **Logic:** fast unit tests for pure functions, with no server.
+
+Mock only external services, such as AniList, with named fakes. Never mock our own code. After
+writing a test, break the code on purpose once to see it fail.
+
+`npm run lint`, `npm run format:check` and `npm test` must pass before a push. CI runs the same
+three on every push to `main`, but only reports: it doesn't block.
 
 ## Conventions
 
@@ -59,10 +67,11 @@ site's UI text is in Brazilian Portuguese, including URL parameters (`?versao=du
 ### Commits
 
 Conventional Commits: `<type>(<scope>): <imperative present tense description>`. The scope is
-optional. commitlint is configured but no git hook runs it, so check the format yourself.
+optional. Git hooks lint and format the staged files and check the message.
 
-Work directly on `main`; don't create branches. Pushing `main` may deploy the site, so ask before
-pushing.
+Work directly on `main`; don't create branches. Once the user approves a plan, commit and push its
+steps without asking again. This is an exception to the global rule of asking before each commit.
+Every push to `main` deploys the site on Vercel.
 
 ### Code Style
 
@@ -75,12 +84,15 @@ pushing.
   for hypothetical futures.
 - Early returns over nested ifs. Max two levels of indentation.
 - Exception messages include the offending value and the expected shape.
-- Formatting: Prettier with default settings. Don't debate style beyond that.
+- Formatting: ESLint and Prettier decide. Don't debate style beyond that.
 
 ## Gotchas
 
-- No script in the repo generates `src/data/animes.json`, and it holds manual corrections the
-  streaming API gets wrong. Read `docs/streaming-data.md` before touching `platforms`.
+- TypeScript stays below 6.1 and ESLint on 9: `eslint-config-next` and its plugins don't support
+  newer versions yet. Check their peer dependencies before upgrading.
+- Never delete `.env.local` or `.scratch/`: git ignores them, so they exist only on this machine.
+- The previous catalog (`src/data/animes.json` in the tag `before-rebuild`) holds manual corrections
+  the streaming API gets wrong. Read `docs/streaming-data.md` before reusing its `platforms`.
 - The streaming API has a small monthly quota. Never re-read the catalog without a reason, always
   cache responses and cap the calls per run.
 
