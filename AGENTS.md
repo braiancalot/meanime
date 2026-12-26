@@ -54,6 +54,10 @@ Vitest. Two kinds of test:
 Mock only external services, such as TMDB, with named fakes. Never mock our own code. After
 writing a test, break the code on purpose once to see it fail.
 
+Test what a visitor or caller would notice, never CSS classes or implementation details. Before
+committing new tests, have a subagent without this conversation's context review them: whether each
+one proves what its name says, and what is missing.
+
 `npm run lint`, `npm run format:check` and `npm test` must pass before a push. CI runs the same
 three on every push to `main`, but only reports: it doesn't block.
 
