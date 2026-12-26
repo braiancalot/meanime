@@ -28,7 +28,7 @@ function listPlayers(html: string) {
 test("shows the title, facts and synopsis of a series", async () => {
   const html = await openPage("/serie/1");
 
-  expect(html).toMatch(/<title>Série Completa \| MeAnime<\/title>/);
+  expect(html).toMatch(/<title>Série Completa · MeAnime<\/title>/);
   expect(html).toMatch(/<h1[^>]*>Série Completa<\/h1>/);
   expect(html).toMatch(/<p[^>]*>2014 · 12 episódios · Animação<\/p>/);
   expect(html).toMatch(/<p[^>]*>Sinopse da série completa\.<\/p>/);

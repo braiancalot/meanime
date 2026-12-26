@@ -21,7 +21,7 @@ export async function generateMetadata({
   params,
 }: AnimePageProps): Promise<Metadata> {
   const anime = await loadAnime(params);
-  return { title: `${anime.title} | MeAnime`, description: anime.synopsis };
+  return { title: `${anime.title} · MeAnime`, description: anime.synopsis };
 }
 
 function WhereToWatch({ anime }: { anime: Anime }) {
