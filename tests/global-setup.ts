@@ -5,6 +5,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import type { TestProject } from "vitest/node";
 
+import { FAKE_API_KEY, startFakeTmdb } from "./fake-tmdb";
+
 const STARTUP_LIMIT_MS = 30_000;
 
 declare module "vitest" {
@@ -42,13 +44,21 @@ async function waitForServer(
 }
 
 export default async function setup({ provide }: TestProject) {
+  const fakeTmdb = await startFakeTmdb();
   const port = await findFreePort();
   const baseUrl = `http://localhost:${port}`;
   // Spawned without npm so that kill() stops the server, not a wrapper process.
   const server = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
-    { stdio: ["ignore", "ignore", "inherit"] },
+    {
+      stdio: ["ignore", "ignore", "inherit"],
+      env: {
+        ...process.env,
+        TMDB_API_URL: fakeTmdb.url,
+        TMDB_API_KEY: FAKE_API_KEY,
+      },
+    },
   );
 
   await waitForServer(server, baseUrl);
@@ -56,5 +66,6 @@ export default async function setup({ provide }: TestProject) {
 
   return () => {
     server.kill();
+    fakeTmdb.close();
   };
 }

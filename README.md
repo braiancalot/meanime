@@ -7,7 +7,7 @@ The project's idea and vision are in [`docs/IDEA.md`](docs/IDEA.md).
 
 ## Status
 
-The site is being rebuilt from scratch, so for now it has only a placeholder home page. The
+The site is being rebuilt from scratch: it already suggests anime, still with a plain look. The
 previous version is in the git tag `before-rebuild`.
 
 Live at [meanime.teshi.com.br](https://meanime.teshi.com.br).
@@ -33,8 +33,6 @@ which needs a free API key in `.env.local`:
 ```bash
 TMDB_API_KEY=your_v3_key
 ```
-
-The placeholder home page works without it.
 
 - `npm test`: build the app and run the tests against it.
 - `npm run lint`: check the code with ESLint.
