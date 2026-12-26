@@ -51,8 +51,8 @@ Vitest. Two kinds of test:
   server started by `tests/global-setup.ts`.
 - **Logic:** fast unit tests for pure functions, with no server.
 
-Mock only external services, such as TMDB, with named fakes. Never mock our own code. After
-writing a test, break the code on purpose once to see it fail.
+Mock only external services, such as TMDB, with named fakes. Never mock our own code. Write
+the test before the code and see it fail first. Never copy the project to test it.
 
 Test what a visitor or caller would notice, never CSS classes or implementation details. Before
 committing new tests, have a subagent without this conversation's context review them: whether each
