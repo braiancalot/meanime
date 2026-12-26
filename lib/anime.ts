@@ -34,6 +34,8 @@ interface Details {
 }
 
 export interface Anime {
+  kind: Kind;
+  id: string;
   title: string;
   synopsis: string;
   posterUrl: string | null;
@@ -89,6 +91,8 @@ export async function getAnime(kind: Kind, id: string): Promise<Anime | null> {
 
   const offers = details["watch/providers"].results.BR;
   return {
+    kind,
+    id,
     title: details.name ?? details.title ?? "",
     synopsis: details.overview,
     posterUrl: details.poster_path

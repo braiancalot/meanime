@@ -8,11 +8,11 @@ const baseUrl = inject("baseUrl");
 const DRAW_COUNT = 200;
 
 const ALL_DRAWABLE = [
-  "/filme/2",
-  "/serie/1",
-  "/serie/10",
-  "/serie/121",
-  "/serie/3",
+  "/filme/2-filme-so-com-teaser",
+  "/serie/1-serie-completa",
+  "/serie/10-serie-gratis-com-anuncios",
+  "/serie/121-serie-21-do-prime-video",
+  "/serie/3-serie-da-netflix",
 ];
 
 async function draw(query = ""): Promise<string> {
@@ -27,7 +27,7 @@ async function drawMany(query = ""): Promise<string[]> {
   return Promise.all(Array.from({ length: DRAW_COUNT }, () => draw(query)));
 }
 
-test.each(["/", "/serie/1"])(
+test.each(["/", "/serie/1-serie-completa"])(
   "GET %s has a form that draws with the chosen streaming service",
   async (path) => {
     const html = await (await fetch(`${baseUrl}${path}`)).text();
@@ -59,8 +59,8 @@ test("GET /sortear with a streaming service draws only from it and keeps the fil
   const destinations = new Set(await drawMany("?streaming=crunchyroll"));
 
   expect([...destinations].sort()).toEqual([
-    "/filme/2?streaming=crunchyroll",
-    "/serie/1?streaming=crunchyroll",
+    "/filme/2-filme-so-com-teaser?streaming=crunchyroll",
+    "/serie/1-serie-completa?streaming=crunchyroll",
   ]);
 });
 
@@ -76,7 +76,7 @@ test("GET /sortear draws again when the anime has no synopsis in Portuguese", as
   const failures = destinations.filter((destination) => destination === "/");
 
   expect(new Set(destinations)).toEqual(
-    new Set(["/serie/3?streaming=netflix", "/"]),
+    new Set(["/serie/3-serie-da-netflix?streaming=netflix", "/"]),
   );
   // Half of this catalog has no synopsis: two attempts would fail about 50 times, five about 6.
   expect(failures.length).toBeLessThan(25);
@@ -84,7 +84,7 @@ test("GET /sortear draws again when the anime has no synopsis in Portuguese", as
 
 test("GET /sortear reaches anime beyond the first page of results", async () => {
   expect(await drawMany("?streaming=prime-video")).toContain(
-    "/serie/121?streaming=prime-video",
+    "/serie/121-serie-21-do-prime-video?streaming=prime-video",
   );
 });
 

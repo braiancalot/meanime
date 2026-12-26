@@ -9,6 +9,10 @@ export const FAKE_API_KEY = "fake-key";
 const RESULTS_PER_PAGE = 20;
 const OFFER_TYPES = ["flatrate", "free", "ads", "rent"] as const;
 
+function nameField({ type }: FakeTitle) {
+  return type === "tv" ? "name" : "title";
+}
+
 function localizedOverview(title: FakeTitle, params: URLSearchParams) {
   return params.get("language") === "pt-BR"
     ? title.overview
@@ -40,6 +44,7 @@ function discover(type: string, params: URLSearchParams) {
     total_results: matches.length,
     results: matches.slice(start, start + RESULTS_PER_PAGE).map((title) => ({
       id: title.id,
+      [nameField(title)]: title.title,
       overview: localizedOverview(title, params),
     })),
   };
@@ -51,10 +56,9 @@ function listVideos({ videos = [] }: FakeTitle, params: URLSearchParams) {
 }
 
 function describe(title: FakeTitle, params: URLSearchParams) {
-  const nameField = title.type === "tv" ? "name" : "title";
   const appended = params.get("append_to_response")?.split(",") ?? [];
   return {
-    [nameField]: title.title,
+    [nameField(title)]: title.title,
     overview: localizedOverview(title, params),
     poster_path: `/poster-${title.id}.jpg`,
     genres: [{ id: ANIMATION, name: "Animação" }],

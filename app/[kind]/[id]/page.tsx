@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getAnime, type Anime } from "@/lib/anime";
+import {
+  buildAnimePath,
+  buildAnimeSegment,
+  parseAnimeId,
+} from "@/lib/anime-path";
 import { isKind } from "@/lib/tmdb";
 import { DrawForm } from "../../draw-form";
 
@@ -12,8 +17,9 @@ interface AnimePageProps {
 }
 
 async function loadAnime(params: AnimePageProps["params"]): Promise<Anime> {
-  const { kind, id } = await params;
-  if (!isKind(kind) || !/^\d+$/.test(id)) notFound();
+  const { kind, id: segment } = await params;
+  const id = parseAnimeId(segment);
+  if (!isKind(kind) || !id) notFound();
   return (await getAnime(kind, id)) ?? notFound();
 }
 
@@ -64,7 +70,12 @@ export default async function AnimePage({
   searchParams,
 }: AnimePageProps) {
   const anime = await loadAnime(params);
+  const { id: segment } = await params;
   const { streaming } = await searchParams;
+  if (segment !== buildAnimeSegment(anime)) {
+    permanentRedirect(buildAnimePath(anime, streaming));
+  }
+
   const facts = [anime.year, anime.length, ...anime.genres].filter(Boolean);
 
   return (

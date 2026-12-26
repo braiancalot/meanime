@@ -5,7 +5,7 @@ const MAX_DRAW_ATTEMPTS = 5;
 
 interface DiscoverPage {
   total_results: number;
-  results: { id: number; overview: string }[];
+  results: { id: number; name?: string; title?: string; overview: string }[];
 }
 
 async function discover(kind: Kind, page: number, serviceId: string | null) {
@@ -36,7 +36,10 @@ export async function drawAnime(serviceId: string | null) {
     const { kind, page, index } = locateDraw(position, series.total_results);
     const { results } = await discover(kind, page, serviceId);
     const picked = results[index];
-    if (picked?.overview) return { kind, id: picked.id };
+    if (picked?.overview) {
+      const title = picked.name ?? picked.title ?? "";
+      return { kind, id: String(picked.id), title };
+    }
   }
   return null;
 }

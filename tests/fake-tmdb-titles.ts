@@ -93,7 +93,7 @@ export const TITLES: FakeTitle[] = [
   {
     type: "tv",
     id: 6,
-    title: "Série Fora dos Streamings",
+    title: "番組",
     overview: "Sinopse da série fora dos streamings.",
     offers: {},
   },

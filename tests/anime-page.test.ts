@@ -25,8 +25,32 @@ function listPlayers(html: string) {
   );
 }
 
+test.each([
+  { path: "/serie/1", destination: "/serie/1-serie-completa" },
+  { path: "/serie/1-nome-errado", destination: "/serie/1-serie-completa" },
+  { path: "/serie/6-nome-errado", destination: "/serie/6" },
+  {
+    path: "/serie/1?streaming=crunchyroll",
+    destination: "/serie/1-serie-completa?streaming=crunchyroll",
+  },
+])("$path redirects for good to $destination", async (address) => {
+  const response = await fetch(`${baseUrl}${address.path}`, {
+    redirect: "manual",
+  });
+
+  expect(response.status).toBe(308);
+  expect(response.headers.get("location")).toBe(address.destination);
+});
+
+test("opens an anime named only in Japanese by its id alone", async () => {
+  const response = await fetch(`${baseUrl}/serie/6`, { redirect: "manual" });
+
+  expect(response.status).toBe(200);
+  expect(await response.text()).toMatch(/<h1[^>]*>番組<\/h1>/);
+});
+
 test("shows the title, facts and synopsis of a series", async () => {
-  const html = await openPage("/serie/1");
+  const html = await openPage("/serie/1-serie-completa");
 
   expect(html).toMatch(/<title>Série Completa · MeAnime<\/title>/);
   expect(html).toMatch(/<h1[^>]*>Série Completa<\/h1>/);
@@ -35,37 +59,37 @@ test("shows the title, facts and synopsis of a series", async () => {
 });
 
 test("shows the year and duration of a movie", async () => {
-  expect(await openPage("/filme/2")).toMatch(
+  expect(await openPage("/filme/2-filme-so-com-teaser")).toMatch(
     /<p[^>]*>2001 · 125 min · Animação<\/p>/,
   );
 });
 
 test("shows a single episode in the singular", async () => {
-  expect(await openPage("/serie/3")).toMatch(
+  expect(await openPage("/serie/3-serie-da-netflix")).toMatch(
     /<p[^>]*>1 episódio · Animação<\/p>/,
   );
 });
 
 test("plays the YouTube trailer even when other videos come first", async () => {
-  expect(listPlayers(await openPage("/serie/1"))).toEqual([
+  expect(listPlayers(await openPage("/serie/1-serie-completa"))).toEqual([
     "https://www.youtube-nocookie.com/embed/trailer",
   ]);
 });
 
 test("plays another video when there is no trailer", async () => {
-  expect(listPlayers(await openPage("/filme/2"))).toEqual([
+  expect(listPlayers(await openPage("/filme/2-filme-so-com-teaser"))).toEqual([
     "https://www.youtube-nocookie.com/embed/teaser",
   ]);
 });
 
 test("shows no player when there is no video", async () => {
-  expect(listPlayers(await openPage("/serie/3"))).toEqual([]);
+  expect(listPlayers(await openPage("/serie/3-serie-da-netflix"))).toEqual([]);
 });
 
 test("links Crunchyroll and its Prime Video channel to TMDB in a new tab", async () => {
   const href = "https://tmdb.test/tv/1/watch";
 
-  expect(listNewTabLinks(await openPage("/serie/1"))).toEqual([
+  expect(listNewTabLinks(await openPage("/serie/1-serie-completa"))).toEqual([
     { href, text: "Crunchyroll" },
     { href, text: "Crunchyroll (canal no Prime Video)" },
   ]);
@@ -73,12 +97,12 @@ test("links Crunchyroll and its Prime Video channel to TMDB in a new tab", async
 
 test.each([
   {
-    path: "/filme/2",
+    path: "/filme/2-filme-so-com-teaser",
     offer: "free",
     link: { href: "https://tmdb.test/movie/2/watch", text: "Crunchyroll" },
   },
   {
-    path: "/serie/10",
+    path: "/serie/10-serie-gratis-com-anuncios",
     offer: "free with ads",
     link: { href: "https://tmdb.test/tv/10/watch", text: "Pluto TV" },
   },
@@ -87,14 +111,14 @@ test.each([
 });
 
 test("lists a service once when it also has a plan with ads", async () => {
-  expect(listNewTabLinks(await openPage("/serie/3"))).toEqual([
+  expect(listNewTabLinks(await openPage("/serie/3-serie-da-netflix"))).toEqual([
     { href: "https://tmdb.test/tv/3/watch", text: "Netflix" },
   ]);
 });
 
 test.each([
   { path: "/serie/6", reason: "is on no service" },
-  { path: "/filme/7", reason: "can only be rented" },
+  { path: "/filme/7-filme-so-para-alugar", reason: "can only be rented" },
 ])("says it is not on streaming when it $reason", async ({ path }) => {
   const html = await openPage(path);
 
@@ -105,7 +129,7 @@ test.each([
 });
 
 test("keeps the drawn streaming service selected for the next draw", async () => {
-  const html = await openPage("/serie/3?streaming=netflix");
+  const html = await openPage("/serie/3-serie-da-netflix?streaming=netflix");
   const selected = [...html.matchAll(/<option\s[^>]*>/g)]
     .map(([tag]) => tag)
     .filter((tag) => /\sselected\b/.test(tag));
@@ -116,7 +140,7 @@ test("keeps the drawn streaming service selected for the next draw", async () =>
 });
 
 test("shows the credits required by TMDB", async () => {
-  const html = await openPage("/serie/1");
+  const html = await openPage("/serie/1-serie-completa");
   const footer = html.match(/<footer[^>]*>(.*?)<\/footer>/s)?.[1] ?? "";
 
   expect(footer).toMatch(/<img[^>]*\salt="TMDB"/);
@@ -130,7 +154,9 @@ test.each([
   { path: "/serie/999", reason: "the anime does not exist" },
   { path: "/filme/1", reason: "the id belongs to a series" },
   { path: "/livro/1", reason: "the kind is unknown" },
+  { path: "/serie/999-nome", reason: "the named anime does not exist" },
   { path: "/serie/abc", reason: "the id is not a number" },
+  { path: "/serie/1abc", reason: "the id is followed by other text" },
 ])("GET $path returns 404 because $reason", async ({ path }) => {
   const response = await fetch(`${baseUrl}${path}`);
 
