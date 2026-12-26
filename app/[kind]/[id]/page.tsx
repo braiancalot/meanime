@@ -8,9 +8,11 @@ import {
   buildAnimeSegment,
   parseAnimeId,
 } from "@/lib/anime-path";
-import { isKind } from "@/lib/tmdb";
+import { isKind, type Kind } from "@/lib/tmdb";
 import { DrawForm } from "../../draw-form";
 import { WhereToWatch } from "./where-to-watch";
+
+const KIND_LABELS: Record<Kind, string> = { serie: "Série", filme: "Filme" };
 
 interface AnimePageProps {
   params: Promise<{ kind: string; id: string }>;
@@ -42,7 +44,12 @@ export default async function AnimePage({
     permanentRedirect(buildAnimePath(anime, streaming));
   }
 
-  const facts = [anime.year, anime.length, ...anime.genres].filter(Boolean);
+  const facts = [
+    KIND_LABELS[anime.kind],
+    anime.year,
+    anime.length,
+    ...anime.genres,
+  ].filter(Boolean);
 
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 p-6">
@@ -67,6 +74,17 @@ export default async function AnimePage({
         <div className="flex flex-col gap-5">
           <h1 className="text-3xl font-bold">{anime.title}</h1>
           <p className="text-neutral-600">{facts.join(" · ")}</p>
+          {anime.parentSeries && (
+            <p>
+              Faz parte de{" "}
+              <Link
+                href={buildAnimePath(anime.parentSeries, streaming)}
+                className="underline"
+              >
+                {anime.parentSeries.title}
+              </Link>
+            </p>
+          )}
           <p className="leading-relaxed">{anime.synopsis}</p>
           <h2 className="text-lg font-semibold">Onde assistir</h2>
           <WhereToWatch anime={anime} />

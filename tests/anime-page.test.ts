@@ -19,6 +19,11 @@ function listNewTabLinks(html: string) {
     }));
 }
 
+function findParentLink(html: string) {
+  const link = html.match(/Faz parte de.*?(<a\s[^>]*>)(.*?)<\/a>/s);
+  return link && { href: readAttribute(link[1], "href"), text: link[2] };
+}
+
 function listPlayers(html: string) {
   return [...html.matchAll(/<iframe\s[^>]*>/g)].map(([tag]) =>
     readAttribute(tag, "src"),
@@ -54,20 +59,56 @@ test("shows the title, facts and synopsis of a series", async () => {
 
   expect(html).toMatch(/<title>Série Completa · MeAnime<\/title>/);
   expect(html).toMatch(/<h1[^>]*>Série Completa<\/h1>/);
-  expect(html).toMatch(/<p[^>]*>2014 · 12 episódios · Animação<\/p>/);
+  expect(html).toMatch(/<p[^>]*>Série · 2014 · 12 episódios · Animação<\/p>/);
   expect(html).toMatch(/<p[^>]*>Sinopse da série completa\.<\/p>/);
 });
 
-test("shows the year and duration of a movie", async () => {
+test("shows that it is a movie, with its year and duration", async () => {
   expect(await openPage("/filme/2-filme-so-com-teaser")).toMatch(
-    /<p[^>]*>2001 · 125 min · Animação<\/p>/,
+    /<p[^>]*>Filme · 2001 · 125 min · Animação<\/p>/,
   );
 });
 
 test("shows a single episode in the singular", async () => {
   expect(await openPage("/serie/3-serie-da-netflix")).toMatch(
-    /<p[^>]*>1 episódio · Animação<\/p>/,
+    /<p[^>]*>Série · 1 episódio · Animação<\/p>/,
   );
+});
+
+test.each([
+  {
+    path: "/filme/11-serie-completa-o-filme",
+    link: { href: "/serie/1-serie-completa", text: "Série Completa" },
+  },
+  {
+    path: "/filme/11-serie-completa-o-filme?streaming=netflix",
+    link: {
+      href: "/serie/1-serie-completa?streaming=netflix",
+      text: "Série Completa",
+    },
+  },
+  {
+    path: "/filme/16-kabaneri-vida-em-chamas",
+    link: { href: "/serie/15-fortaleza-de-ferro", text: "Fortaleza de Ferro" },
+  },
+  { path: "/filme/14-o-filme", link: { href: "/serie/6", text: "番組" } },
+])("$path links to the series it is part of", async ({ path, link }) => {
+  expect(findParentLink(await openPage(path))).toEqual(link);
+});
+
+test.each([
+  { path: "/filme/2-filme-so-com-teaser", reason: "no series has its name" },
+  {
+    path: "/filme/12-animacao-americana-o-filme",
+    reason: "the series is not Japanese",
+  },
+  {
+    path: "/filme/13-drama-japones-o-filme",
+    reason: "the series is not animated",
+  },
+  { path: "/serie/1-serie-completa", reason: "it is a series itself" },
+])("$path links to no series because $reason", async ({ path }) => {
+  expect(await openPage(path)).not.toContain("Faz parte de");
 });
 
 test("plays the YouTube trailer even when other videos come first", async () => {

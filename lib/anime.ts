@@ -1,3 +1,9 @@
+import {
+  findParentSeries,
+  removeSubtitle,
+  type MovieTitles,
+  type SeriesResult,
+} from "./parent-series";
 import { requestTmdb, TMDB_TYPES, type Kind } from "./tmdb";
 
 interface Provider {
@@ -22,6 +28,7 @@ interface Video {
 interface Details {
   name?: string;
   title?: string;
+  original_title?: string;
   overview: string;
   poster_path: string | null;
   first_air_date?: string;
@@ -45,6 +52,7 @@ export interface Anime {
   videoUrl: string | null;
   watchUrl: string | null;
   services: { id: number; name: string; logoUrl: string }[];
+  parentSeries: { kind: Kind; id: string; title: string } | null;
 }
 
 function listServices(offers: Offers | undefined): Anime["services"] {
@@ -82,6 +90,18 @@ function findVideoUrl(videos: Video[]): string | null {
   return video ? `https://www.youtube-nocookie.com/embed/${video.key}` : null;
 }
 
+async function getParentSeries(
+  movie: MovieTitles,
+): Promise<Anime["parentSeries"]> {
+  const search = await requestTmdb<{ results: SeriesResult[] }>("/search/tv", {
+    query: removeSubtitle(movie.title),
+  });
+  const series = findParentSeries(movie, search?.results ?? []);
+  return series
+    ? { kind: "serie", id: String(series.id), title: series.name }
+    : null;
+}
+
 export async function getAnime(kind: Kind, id: string): Promise<Anime | null> {
   const details = await requestTmdb<Details>(`/${TMDB_TYPES[kind]}/${id}`, {
     append_to_response: "videos,watch/providers",
@@ -89,11 +109,13 @@ export async function getAnime(kind: Kind, id: string): Promise<Anime | null> {
   });
   if (!details) return null;
 
+  const title = details.name ?? details.title ?? "";
+  const originalTitle = details.original_title ?? "";
   const offers = details["watch/providers"].results.BR;
   return {
     kind,
     id,
-    title: details.name ?? details.title ?? "",
+    title,
     synopsis: details.overview,
     posterUrl: details.poster_path
       ? `https://image.tmdb.org/t/p/w500${details.poster_path}`
@@ -104,5 +126,7 @@ export async function getAnime(kind: Kind, id: string): Promise<Anime | null> {
     videoUrl: findVideoUrl(details.videos.results),
     watchUrl: offers?.link ?? null,
     services: listServices(offers),
+    parentSeries:
+      kind === "filme" ? await getParentSeries({ title, originalTitle }) : null,
   };
 }

@@ -50,6 +50,24 @@ function discover(type: string, params: URLSearchParams) {
   };
 }
 
+function searchSeries(params: URLSearchParams) {
+  const query = params.get("query")?.toLowerCase();
+  if (!query) return { results: [] };
+  return {
+    results: TITLES.filter(
+      ({ type, title, originalTitle = title }) =>
+        type === "tv" &&
+        `${title}\n${originalTitle}`.toLowerCase().includes(query),
+    ).map(({ id, title, originalTitle, language, genreId }) => ({
+      id,
+      name: title,
+      original_name: originalTitle ?? title,
+      original_language: language ?? "ja",
+      genre_ids: [genreId ?? ANIMATION],
+    })),
+  };
+}
+
 function listVideos({ videos = [] }: FakeTitle, params: URLSearchParams) {
   const languages = params.get("include_video_language")?.split(",") ?? ["pt"];
   return videos.filter((video) => languages.includes(video.iso_639_1));
@@ -59,6 +77,7 @@ function describe(title: FakeTitle, params: URLSearchParams) {
   const appended = params.get("append_to_response")?.split(",") ?? [];
   return {
     [nameField(title)]: title.title,
+    [`original_${nameField(title)}`]: title.originalTitle ?? title.title,
     overview: localizedOverview(title, params),
     poster_path: `/poster-${title.id}.jpg`,
     genres: [{ id: ANIMATION, name: "Animação" }],
@@ -77,6 +96,7 @@ function describe(title: FakeTitle, params: URLSearchParams) {
 function answer(url: URL): object | null {
   const [, section, name] = url.pathname.split("/");
   if (section === "discover") return discover(name, url.searchParams);
+  if (url.pathname === "/search/tv") return searchSeries(url.searchParams);
 
   const title = TITLES.find(
     ({ type, id }) => type === section && String(id) === name,

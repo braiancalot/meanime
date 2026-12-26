@@ -23,6 +23,7 @@ export interface FakeTitle {
   type: "tv" | "movie";
   id: number;
   title: string;
+  originalTitle?: string;
   overview: string;
   offers: Offers;
   language?: string;
@@ -126,6 +127,50 @@ export const TITLES: FakeTitle[] = [
     title: "Série Grátis com Anúncios",
     overview: "Sinopse da série grátis com anúncios.",
     offers: { link: "https://tmdb.test/tv/10/watch", ads: [PLUTO_TV] },
+  },
+  {
+    type: "movie",
+    id: 11,
+    title: "Série Completa: O Filme",
+    overview: "Sinopse do filme da série completa.",
+    offers: {},
+  },
+  {
+    type: "movie",
+    id: 12,
+    title: "Animação Americana: O Filme",
+    overview: "Sinopse do filme da animação americana.",
+    offers: {},
+  },
+  {
+    type: "movie",
+    id: 13,
+    title: "Drama Japonês: O Filme",
+    overview: "Sinopse do filme do drama japonês.",
+    offers: {},
+  },
+  {
+    type: "movie",
+    id: 14,
+    title: "番組: O Filme",
+    overview: "Sinopse do filme da série fora dos streamings.",
+    offers: {},
+  },
+  {
+    type: "tv",
+    id: 15,
+    title: "Fortaleza de Ferro",
+    originalTitle: "Kabaneri",
+    overview: "Sinopse da fortaleza de ferro.",
+    offers: {},
+  },
+  {
+    type: "movie",
+    id: 16,
+    title: "Kabaneri: Vida em Chamas",
+    originalTitle: "Kabaneri Soushuuhen",
+    overview: "Sinopse do filme da fortaleza de ferro.",
+    offers: {},
   },
   ...listPrimeVideoTitles(),
 ];
